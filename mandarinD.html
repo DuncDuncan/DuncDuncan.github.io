@@ -1189,7 +1189,7 @@ function processSwipeWord() {
         
         setTimeout(() => completeAnswer(currentItem), 350);
     } else {
-        const penalty = 3;
+        const penalty = 1;
         currentRoundMisses += penalty;
         updatePracticeStats(currentItem);
         elStatus.textContent = `Swipe did not match word path (+${penalty} Misses)`;
