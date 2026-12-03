@@ -1184,10 +1184,11 @@ function processSwipeWord() {
         elStatus.textContent = `Swipe did not match word path (+${penalty} Misses)`;
         
         // Flash first character key element red as indication reminder helper
-        const firstTargetChar = targetWord[0];
-        if (keyPositions[firstTargetChar]) {
-            flashAnswer(keyPositions[firstTargetChar].element, 'wrong');
+        const firstSwipedChar = sequence[0];
+        if (firstSwipedChar && firstSwipedChar !== targetWord[0] && keyPositions[firstSwipedChar]) {
+            flashAnswer(keyPositions[firstSwipedChar].element, 'wrong');
         }
+
     }
 }
 
