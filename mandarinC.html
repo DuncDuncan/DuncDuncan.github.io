@@ -978,7 +978,7 @@ let swipePoints = [];
 let keyPositions = {};
 
 function normalizePinyin(value) {
-    return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s/g, '');
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s?？]/g, '');
 }
 
 function renderTypedPinyin() {
@@ -990,8 +990,12 @@ function renderTypedPinyin() {
     const syllables = currentItem.pinyin.split(' ');
     let remainingLetters = typedPinyin.length;
     const displayedPinyin = syllables.map(syllable => {
-        const typedLength = Math.min(remainingLetters, normalizePinyin(syllable).length);
+        const cleanLength = normalizePinyin(syllable).length;
+        const typedLength = Math.min(remainingLetters, cleanLength);
         remainingLetters -= typedLength;
+        if (typedLength === cleanLength && cleanLength > 0) {
+            return syllable;
+        }
         return Array.from(syllable).slice(0, typedLength).join('');
     }).join(' ').trimEnd();
     elTypedPinyin.textContent = displayedPinyin || '...';
